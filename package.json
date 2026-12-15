@@ -1,0 +1,42 @@
+{
+  "name": "clickdelta",
+  "version": "0.0.0",
+  "description": "Replay one click on two local builds of a web app and flag extra write requests the screen does not show.",
+  "type": "module",
+  "license": "MIT",
+  "author": "victorbarrera1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/victorbarrera1/clickdelta.git"
+  },
+  "bin": {
+    "clickdelta": "dist/src/cli.js",
+    "clickdelta-mcp": "dist/src/mcp.js"
+  },
+  "files": [
+    "dist/src",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dom-accessibility-api": "^0.7.1",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
