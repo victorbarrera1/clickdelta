@@ -168,9 +168,11 @@ export function buildReport(
     const mailbox = side.mailbox;
     if (mailbox && 'created' in mailbox && side.totals.writes > mailbox.created) {
       notes.push(
-        `${name}: ${side.totals.writes} write request(s) but ${mailbox.created} record(s) created; the server absorbed ${
-          side.totals.writes - mailbox.created
-        } duplicate(s).`
+        mailbox.created === 0
+          ? `${name}: ${side.totals.writes} write request(s) but no record created; check that mailbox.countUrl belongs to the same server.`
+          : `${name}: ${side.totals.writes} write request(s) but ${mailbox.created} record(s) created; the server absorbed ${
+              side.totals.writes - mailbox.created
+            } duplicate(s).`
       );
     }
   }
