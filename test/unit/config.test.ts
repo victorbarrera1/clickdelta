@@ -101,4 +101,15 @@ describe('withOverrides', () => {
     expect(withOverrides(config, { candidateUrl: 'http://127.0.0.1:9/' }).candidate.url).toBe('http://127.0.0.1:9/');
     expect(() => withOverrides(config, { baselineUrl: 'https://example.com' })).toThrow(UsageError);
   });
+
+  it('keeps a mailbox on the same origin and drops one on another origin', () => {
+    const config = parseConfig({
+      ...minimal,
+      candidate: { url: 'http://127.0.0.1:4311/', mailbox: { countUrl: 'http://127.0.0.1:4311/__mailbox' } }
+    });
+    expect(withOverrides(config, { candidateUrl: 'http://127.0.0.1:4311/other' }).candidate.mailbox?.countUrl).toBe(
+      'http://127.0.0.1:4311/__mailbox'
+    );
+    expect(withOverrides(config, { candidateUrl: 'http://127.0.0.1:4312/' }).candidate.mailbox).toBeUndefined();
+  });
 });
