@@ -150,7 +150,23 @@ export function withOverrides(
   overrides: { baselineUrl?: string | undefined; candidateUrl?: string | undefined }
 ): ClickDeltaConfig {
   const next = structuredClone(config) as ClickDeltaConfigInput;
-  if (overrides.baselineUrl) next.baseline.url = overrides.baselineUrl;
-  if (overrides.candidateUrl) next.candidate.url = overrides.candidateUrl;
+  for (const [key, url] of [
+    ['baseline', overrides.baselineUrl],
+    ['candidate', overrides.candidateUrl]
+  ] as const) {
+    if (!url) continue;
+    const target = next[key];
+    // A mailbox on another origin belongs to the server the override replaced.
+    if (target.mailbox && originOf(target.mailbox.countUrl) !== originOf(url)) delete target.mailbox;
+    target.url = url;
+  }
   return parseConfig(next);
+}
+
+function originOf(raw: string): string {
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw;
+  }
 }

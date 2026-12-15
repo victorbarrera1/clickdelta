@@ -8,7 +8,7 @@ The JSON Schema is in [`schema/config.schema.json`](../schema/config.schema.json
 | `name` | string | none | Shown in reports |
 | `baseline.url`, `candidate.url` | URL | required | Pages to open. Local only unless `allowRemote` |
 | `baseline.label`, `candidate.label` | string | `baseline`, `candidate` | Names in reports |
-| `*.mailbox.countUrl` | URL | none | Local endpoint that returns a JSON count of stored records |
+| `*.mailbox.countUrl` | URL | none | Local endpoint that returns a JSON count of stored records. Dropped when `--baseline`/`--candidate` moves that side to another origin |
 | `*.mailbox.countField` | string | `count` | Field to read in that JSON |
 | `action.role` | ARIA role | required | Role of the control to click, for example `button`, `link`, `menuitem` |
 | `action.name` | string | required | Accessible name of the control |
