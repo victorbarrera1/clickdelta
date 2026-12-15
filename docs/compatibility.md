@@ -10,7 +10,7 @@ Status values: **verified** (run and recorded with evidence), **failed**, **pend
 | Cursor | `.cursor/mcp.json` | not run | – | – | – | – | pending |
 | OpenAI Codex | `.codex/config.toml` | not run | – | – | – | – | pending |
 | Google Antigravity | `.agents/mcp_config.json` | not run | – | – | – | – | pending |
-| MCP TypeScript SDK client 1.32.2 (stdio) | spawned by `npm run test:mcp` | 1.32.2 | Linux | yes | fail 1→3 and pass 1→1 as expected | `evidence/mcp-jsdom.json` | verified with the jsdom engine |
+| MCP TypeScript SDK client 1.32.2 (stdio) | spawned by `npm run test:mcp` | 1.32.2 | Linux | yes | fail 1→3 and pass 1→1 as expected | `evidence/local/mcp-jsdom.json` | verified with the jsdom engine |
 
 Config formats follow each client's documentation as read in December 2026: Claude Code project `.mcp.json`, Cursor `.cursor/mcp.json`, Codex `.codex/config.toml` (trusted projects only), Antigravity workspace `.agents/mcp_config.json`.
 

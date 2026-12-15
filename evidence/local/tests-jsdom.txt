@@ -1,0 +1,8 @@
+[clickdelta-mcp] compare_flow usage error: Invalid config:
+[clickdelta-mcp] compare_flow usage error: This server only drives local URLs. Start it with CLICKDELTA_MCP_ALLOW_REMOTE=1 to allow "allowRemote".
+
+ Test Files  10 passed | 1 skipped (11)
+      Tests  79 passed | 11 skipped (90)
+   Start at  08:18:11
+   Duration  9.92s (tests 81%, import 18%, transform 1%)
+
