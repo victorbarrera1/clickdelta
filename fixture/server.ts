@@ -21,6 +21,8 @@ export interface RunningFixture {
   mailboxCount(): number;
   /** POST requests received on /api/invites, counted by the server itself. */
   postsReceived(): number;
+  /** Empties the mailbox and the POST counter. */
+  reset(): Promise<void>;
   close(): Promise<void>;
 }
 
@@ -126,6 +128,11 @@ export async function startFixture(options: FixtureOptions): Promise<RunningFixt
     mailboxUrl: `${base}/__mailbox`,
     mailboxCount: () => stored.length,
     postsReceived: () => posts,
+    reset: async () => {
+      mailbox.clear();
+      stored.length = 0;
+      posts = 0;
+    },
     close: () =>
       new Promise<void>((resolve) => {
         server.closeAllConnections();
