@@ -119,7 +119,7 @@ Detalles y fuentes en [docs/alternatives.md](docs/alternatives.md).
 ## Limitaciones
 
 - Una sola acción por ejecución. Los flujos de varios pasos (iniciar sesión y luego hacer clic) están en la [hoja de ruta](docs/roadmap.md).
-- El motor `chromium` tiene pruebas que solo corren si Chromium está instalado. En el entorno donde se construyó la versión 0.1.0 no se pudo descargar Chromium, así que esas pruebas aún no se han ejecutado. El flujo de CI instala Chromium y las corre.
+- Las pruebas del motor `chromium` solo corren si Chromium está instalado. El CI lo instala y las corre con Node.js 22 y 24.
 - No se cuentan las solicitudes enviadas después de la señal de término y del tiempo de espera (`observeMs`).
 - No se cuentan los mensajes por WebSocket, `sendBeacon` ni las solicitudes de service workers.
 
