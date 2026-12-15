@@ -1,0 +1,78 @@
+{
+  "engine": "jsdom",
+  "node": "v22.23.5",
+  "transcript": [
+    {
+      "step": "initialize",
+      "detail": {
+        "name": "clickdelta",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "step": "tools/list",
+      "detail": [
+        "compare_flow"
+      ]
+    },
+    {
+      "step": "tools/call compare_flow initial vs defective",
+      "detail": {
+        "isError": false,
+        "verdict": "fail",
+        "post": {
+          "method": "POST",
+          "route": "/api/invites",
+          "kind": "write",
+          "baseline": 1,
+          "candidate": 3,
+          "delta": 2,
+          "limit": 1,
+          "statuses": {
+            "baseline": {
+              "201": 1
+            },
+            "candidate": {
+              "200": 2,
+              "201": 1
+            }
+          },
+          "result": "over_limit"
+        }
+      }
+    },
+    {
+      "step": "tools/call compare_flow initial vs fixed",
+      "detail": {
+        "isError": false,
+        "verdict": "pass",
+        "post": {
+          "method": "POST",
+          "route": "/api/invites",
+          "kind": "write",
+          "baseline": 1,
+          "candidate": 1,
+          "delta": 0,
+          "limit": 1,
+          "statuses": {
+            "baseline": {
+              "201": 1
+            },
+            "candidate": {
+              "201": 1
+            }
+          },
+          "result": "same"
+        }
+      }
+    },
+    {
+      "step": "tools/call compare_flow invalid arguments",
+      "detail": {
+        "isError": true
+      }
+    }
+  ],
+  "failures": [],
+  "serverLogs": "[clickdelta-mcp] ready (version 0.1.0)\n[clickdelta-mcp] compare_flow jsdom: initial vs defective\n[clickdelta-mcp] running initial with jsdom\n[clickdelta-mcp] running defective with jsdom\n[clickdelta-mcp] compare_flow jsdom: initial vs fixed\n[clickdelta-mcp] running initial with jsdom\n[clickdelta-mcp] running fixed with jsdom\n[clickdelta-mcp] compare_flow usage error: Pass exactly one of \"config\" or \"configPath\".\n"
+}
