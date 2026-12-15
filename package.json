@@ -27,7 +27,9 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run test/unit",
-    "test:mcp": "npm run build && node dist/scripts/test-mcp.js"
+    "test:mcp": "npm run build && node dist/scripts/test-mcp.js",
+    "demo": "npm run build && node dist/scripts/demo.js",
+    "fixture": "npm run build && node dist/fixture/run.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
