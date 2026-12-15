@@ -16,7 +16,13 @@ import { renderMarkdown, type Report } from '../src/report.js';
 import { startFixture, type RunningFixture } from '../fixture/server.js';
 
 const argEngine = process.argv.indexOf('--engine');
-const engine = parseEngine(argEngine > -1 ? process.argv[argEngine + 1] : process.env.CLICKDELTA_ENGINE);
+let engine: ReturnType<typeof parseEngine>;
+try {
+  engine = parseEngine(argEngine > -1 ? process.argv[argEngine + 1] : process.env.CLICKDELTA_ENGINE);
+} catch (error) {
+  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+  process.exit(3);
+}
 const evidenceDir = process.env.CLICKDELTA_EVIDENCE_DIR;
 const out = (line = '') => process.stdout.write(`${line}\n`);
 
