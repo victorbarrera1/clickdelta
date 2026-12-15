@@ -118,6 +118,18 @@ describe('buildReport', () => {
     expect(report.notes).toContain('candidate: 3 write request(s) but 1 record(s) created; the server absorbed 2 duplicate(s).');
   });
 
+  it('does not call it deduplication when no record was created', () => {
+    const report = buildReport(
+      config,
+      'test',
+      side([req(base, 'POST', '/api/invites', 201)], { mailbox: { before: 0, after: 1, created: 1 } }),
+      side([req(cand, 'POST', '/api/invites', 201)], { mailbox: { before: 4, after: 4, created: 0 } })
+    );
+    expect(report.notes).toEqual([
+      'candidate: 1 write request(s) but no record created; check that mailbox.countUrl belongs to the same server.'
+    ]);
+  });
+
   it('honours per-route limits and flags preexisting baseline problems', () => {
     const custom = parseConfig({
       ...config,
