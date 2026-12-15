@@ -12,7 +12,7 @@ The JSON Schema is in [`schema/config.schema.json`](../schema/config.schema.json
 | `*.mailbox.countField` | string | `count` | Field to read in that JSON |
 | `action.role` | ARIA role | required | Role of the control to click, for example `button`, `link`, `menuitem` |
 | `action.name` | string | required | Accessible name of the control |
-| `action.exact` | boolean | `true` | Exact name match. `false` allows a substring match |
+| `action.exact` | boolean | `true` | Exact name match. `false` allows a case-insensitive substring match |
 | `done.text` | string | one of text or role | Text that appears when the action has finished |
 | `done.role` + `done.name` | string | | Or a role and name that appears |
 | `observeMs` | 0–60000 | `1000` | Extra time to keep recording after the done signal |

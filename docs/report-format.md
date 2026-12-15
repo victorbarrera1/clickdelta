@@ -10,7 +10,7 @@
 | `verdict` | `pass`, `fail` or `inconclusive` |
 | `summary` | One line, also the first line of the human output |
 | `action` | `{ role, name }` that was clicked |
-| `sides.baseline`, `sides.candidate` | `label`, `page` (origin and path only), `outcome`, `reason` when inconclusive (`{ code, message }`), `totals` (`requests`, `writes`, `reads`, `excluded`, `ignoredTypes`), `doneAfterMs`, `mailbox` (`before`, `after`, `created`) |
+| `sides.baseline`, `sides.candidate` | `label`, `page` (origin and normalized path only), `outcome`, `reason` when inconclusive (`{ code, message }`), `totals` (`requests`, `writes`, `reads`, `excluded`, `ignoredTypes`), `doneAfterMs`, `mailbox` (`before`, `after`, `created`) |
 | `routes[]` | Per method and route: `kind` (`write`/`read`), `baseline`, `candidate`, `delta`, `limit`, `statuses`, `result` (`same`, `changed`, `over_limit`) |
 | `groups[]` | Per method, route and status: `baseline`, `candidate`. Status is `failed` when there was no response |
 | `violations[]` | Candidate routes above their limit |
