@@ -137,8 +137,9 @@ export async function loadConfig(path: string): Promise<ClickDeltaConfig> {
   let data: unknown;
   try {
     data = JSON.parse(text);
-  } catch (error) {
-    throw new UsageError(`Config file ${path} is not valid JSON: ${(error as Error).message}`);
+  } catch {
+    // The parser message can quote file content, so only the fact is reported.
+    throw new UsageError(`Config file ${path} is not valid JSON`);
   }
   return parseConfig(data);
 }
