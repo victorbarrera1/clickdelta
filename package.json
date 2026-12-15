@@ -1,6 +1,6 @@
 {
   "name": "clickdelta",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Replay one click on two local builds of a web app and flag extra write requests the screen does not show.",
   "type": "module",
   "license": "MIT",
