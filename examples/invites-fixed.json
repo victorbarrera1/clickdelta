@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/config.schema.json",
+  "version": 1,
+  "name": "Send invite: initial vs fixed",
+  "baseline": {
+    "url": "http://127.0.0.1:4310/",
+    "label": "initial",
+    "mailbox": { "countUrl": "http://127.0.0.1:4310/__mailbox" }
+  },
+  "candidate": {
+    "url": "http://127.0.0.1:4312/",
+    "label": "fixed",
+    "mailbox": { "countUrl": "http://127.0.0.1:4312/__mailbox" }
+  },
+  "action": { "role": "button", "name": "Send invite" },
+  "done": { "text": "Invitation sent" },
+  "observeMs": 1000,
+  "timeoutMs": 10000,
+  "limits": { "writesPerRoute": 1 },
+  "allow": [
+    { "method": "GET", "route": "/api/invites/recent", "reason": "list refresh after sending" }
+  ]
+}
