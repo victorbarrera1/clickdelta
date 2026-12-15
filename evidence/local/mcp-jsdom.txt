@@ -1,0 +1,7 @@
+ok   initialize: server clickdelta 0.1.0
+ok   tools/list: compare_flow
+ok   compare_flow initial vs defective: fail POST 1 -> 3
+ok   compare_flow initial vs fixed: pass POST 1 -> 1
+ok   compare_flow with both config and configPath returns isError
+evidence: evidence/local/mcp-jsdom.json
+MCP check passed (jsdom)

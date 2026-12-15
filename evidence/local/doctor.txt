@@ -1,0 +1,4 @@
+clickdelta 0.1.0
+Node.js 22.23.5 ok
+chromium missing: run npx playwright install chromium
+jsdom    available (experimental)

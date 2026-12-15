@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "clickdelta": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/clickdelta/dist/src/mcp.js"],
+      "env": { "CLICKDELTA_ENGINE": "chromium" }
+    }
+  }
+}

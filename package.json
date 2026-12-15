@@ -1,6 +1,6 @@
 {
   "name": "clickdelta",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Replay one click on two local builds of a web app and flag extra write requests the screen does not show.",
   "type": "module",
   "license": "MIT",
@@ -24,7 +24,12 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:mcp": "npm run build && node dist/scripts/test-mcp.js",
+    "demo": "npm run build && node dist/scripts/demo.js",
+    "fixture": "npm run build && node dist/fixture/run.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - name: Install Chromium for the reference engine
+        run: npx playwright install --with-deps chromium
+      - run: node dist/src/cli.js doctor
+      - name: Tests (jsdom and chromium)
+        run: npm test
+      - name: Demo with Chromium
+        run: npm run demo
+        env:
+          CLICKDELTA_EVIDENCE_DIR: evidence/ci
+      - name: Demo with jsdom
+        run: npm run demo -- --engine jsdom
+        env:
+          CLICKDELTA_EVIDENCE_DIR: evidence/ci
+      - name: MCP end to end (Chromium)
+        run: npm run test:mcp
+        env:
+          CLICKDELTA_EVIDENCE_DIR: evidence/ci
+      - name: MCP end to end (jsdom)
+        run: npm run test:mcp
+        env:
+          CLICKDELTA_ENGINE: jsdom
+          CLICKDELTA_EVIDENCE_DIR: evidence/ci
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-node-${{ matrix.node }}
+          path: evidence/ci
+          if-no-files-found: ignore
