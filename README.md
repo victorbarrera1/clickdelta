@@ -121,7 +121,7 @@ Details and sources in [docs/alternatives.md](docs/alternatives.md).
 ## Limitations
 
 - One action per run. Multi-step flows (log in, then click) are on the [roadmap](docs/roadmap.md).
-- The `chromium` engine is covered by tests that run only when Chromium is installed. In the environment where version 0.1.0 was built Chromium could not be downloaded, so those tests have not run yet. The CI workflow installs Chromium and runs them.
+- The `chromium` engine's tests run only when Chromium is installed. CI installs it and runs them on Node.js 22 and 24.
 - Requests sent after the done signal and the quiet period (`observeMs`) are not counted.
 - WebSocket messages, `sendBeacon` and requests from service workers are not counted.
 
