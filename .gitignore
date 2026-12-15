@@ -8,3 +8,4 @@ coverage/
 .env.*
 clickdelta-report.*
 /evidence/tmp/
+/evidence/ci/
