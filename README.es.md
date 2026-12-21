@@ -4,6 +4,8 @@
 
 [English](README.md) · [Documentación](docs/) · [Clientes MCP](examples/clients/) · Licencia: MIT
 
+![demo de clickdelta en la terminal](docs/demo.gif)
+
 Un listener registrado dos veces o un render que se suscribe de nuevo hacen que un clic mande el mismo `POST` tres veces.
 Todas las respuestas son `200`, la pantalla se ve igual y el servidor guarda en silencio uno o tres registros.
 Las pruebas que miran la pantalla pasan. ClickDelta cuenta las solicitudes.
