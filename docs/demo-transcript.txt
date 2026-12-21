@@ -1,0 +1,11 @@
+$ clickdelta compare --config examples/invites.json
+ClickDelta FAIL: button "Send invite" sent POST /api/invites 1 → 3 time(s), limit 1
+
+METHOD  ROUTE         STATUS  BASE  CAND  DELTA  LIMIT
+POST    /api/invites  200     0     2     +2     1      over limit
+POST    /api/invites  201     1     1     0      1      over limit
+
+Baseline : completed | 1 write(s), 0 read(s) | records created: 1
+Candidate: completed | 3 write(s), 0 read(s) | records created: 1
+Excluded GET /api/invites/recent (1 -> 3): list refresh after sending
+Note: candidate: 3 write request(s) but 1 record(s) created; the server absorbed 2 duplicate(s).
