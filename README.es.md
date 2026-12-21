@@ -4,6 +4,8 @@
 
 [English](README.md) · [Documentación](docs/) · [Clientes MCP](examples/clients/) · Licencia: MIT
 
+![demo de clickdelta en la terminal](docs/demo.gif)
+
 Un listener registrado dos veces o un render que se suscribe de nuevo hacen que un clic mande el mismo `POST` tres veces.
 Todas las respuestas son `200`, la pantalla se ve igual y el servidor guarda en silencio uno o tres registros.
 Las pruebas que miran la pantalla pasan. ClickDelta cuenta las solicitudes.
@@ -119,7 +121,7 @@ Detalles y fuentes en [docs/alternatives.md](docs/alternatives.md).
 ## Limitaciones
 
 - Una sola acción por ejecución. Los flujos de varios pasos (iniciar sesión y luego hacer clic) están en la [hoja de ruta](docs/roadmap.md).
-- El motor `chromium` tiene pruebas que solo corren si Chromium está instalado. En el entorno donde se construyó la versión 0.1.0 no se pudo descargar Chromium, así que esas pruebas aún no se han ejecutado. El flujo de CI instala Chromium y las corre.
+- Las pruebas del motor `chromium` solo corren si Chromium está instalado. El CI lo instala y las corre con Node.js 22 y 24.
 - No se cuentan las solicitudes enviadas después de la señal de término y del tiempo de espera (`observeMs`).
 - No se cuentan los mensajes por WebSocket, `sendBeacon` ni las solicitudes de service workers.
 
