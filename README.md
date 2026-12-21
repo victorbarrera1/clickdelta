@@ -4,6 +4,8 @@
 
 [Español](README.es.md) · [Docs](docs/) · [MCP clients](examples/clients/) · License: MIT
 
+![clickdelta demo in the terminal](docs/demo.gif)
+
 A double-bound listener or a re-render that subscribes twice makes one click send the same `POST` three times.
 Every response is `200`, the screen looks identical, and the server quietly stores one record or three.
 Tests that check the screen pass. ClickDelta counts the requests.
